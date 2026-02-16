@@ -3,13 +3,13 @@ import {
     View,
     StyleSheet,
     StatusBar,
-    SafeAreaView,
     StyleProp,
     ViewStyle,
     StatusBarStyle,
 } from "react-native"
 import { darkTheme, lightTheme } from "@theme/colors"
 import { useUIStore } from "@store/UIStore"
+import { SafeAreaView } from "react-native-safe-area-context"
 
 interface ScreenWrapperProps {
     children: ReactNode
