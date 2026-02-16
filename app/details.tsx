@@ -2,8 +2,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { Stack, useLocalSearchParams } from 'expo-router';
 
-import { Container } from '@/components/Container';
-import { ScreenContent } from '@/components/ScreenContent';
+import { Container } from '@/app/components/Container';
+import { ScreenContent } from '@/app/components/ScreenContent';
 
 export default function Details() {
   const { name } = useLocalSearchParams();
