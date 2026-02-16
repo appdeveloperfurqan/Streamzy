@@ -1,21 +1,38 @@
+import { hp } from './spacing';
 
-import { Dimensions } from "react-native";
-import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen"
+export const typography = {
+  h1: {
+    fontSize: hp(4),
+    fontWeight: '700' as const,
+  },
+  h2: {
+    fontSize: hp(3),
+    fontWeight: '700' as const,
+  },
+  h3: {
+    fontSize: hp(2.5),
+    fontWeight: '600' as const,
+  },
+  bodyLarge: {
+    fontSize: hp(2.2),
+    fontWeight: '400' as const,
+  },
+  bodyMedium: {
+    fontSize: hp(1.8),
+    fontWeight: '400' as const,
+  },
+  bodySmall: {
+    fontSize: hp(1.5),
+    fontWeight: '400' as const,
+  },
+  caption: {
+    fontSize: hp(1.2),
+    fontWeight: '400' as const,
+  },
+  button: {
+    fontSize: hp(1.8),
+    fontWeight: '600' as const,
+  },
+};
 
-const screenWidth = Dimensions.get("window").width;
-
-const getFontSize = (baseSize: number) => {
-  const scaleFactor = screenWidth / 375;
-  const newSize = baseSize * scaleFactor;
-  return Math.round(newSize);
-}
-
-const typography = {
-  heading: { fontSize: getFontSize(24), fontWeight: "bold" },
-  body: { fontSize: getFontSize(16) },
-  caption: { fontSize: getFontSize(12) },
-  tiny: { fontSize: getFontSize(8) },
-  large: { fontSize: getFontSize(20) },
-}
-
-export { getFontSize, typography, wp, hp }
+export type TypographyVariant = keyof typeof typography;

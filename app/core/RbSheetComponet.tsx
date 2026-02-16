@@ -7,7 +7,9 @@ import React, {
 } from 'react';
 import { ViewStyle } from 'react-native';
 import RBSheet from 'react-native-raw-bottom-sheet';
-import { colors, hp, wp } from '@/theme';
+import { hp, wp } from '@theme/spacing';
+import { useUIStore } from '@store/UIStore';
+import { darkTheme, lightTheme } from '@theme/colors';
 
 interface RbSheetComponentProps {
     children?: ReactNode;
@@ -27,6 +29,8 @@ const RbSheetComponentBase: ForwardRefRenderFunction<
     { children, height, bgColor, wrapperColor, containerStyle, onClose },
     ref
 ) => {
+        const { theme } = useUIStore();
+        const currentTheme = theme === 'dark' ? darkTheme : lightTheme;
         const [isVisible, setIsVisible] = useState(false);
 
         return (
@@ -40,16 +44,16 @@ const RbSheetComponentBase: ForwardRefRenderFunction<
                 draggable
                 customStyles={{
                     wrapper: {
-                        backgroundColor: wrapperColor ?? colors.black_3,
+                        backgroundColor: wrapperColor ?? 'rgba(0,0,0,0.5)',
                     },
                     container: {
-                        backgroundColor: bgColor ?? colors.white,
+                        backgroundColor: bgColor ?? currentTheme.background,
                         borderTopLeftRadius: 20,
                         borderTopRightRadius: 20,
                         ...containerStyle,
                     },
                     draggableIcon: {
-                        backgroundColor: '#B9C0C9',
+                        backgroundColor: currentTheme.border,
                         width: wp(24),
                         height: hp(0.35),
                     },

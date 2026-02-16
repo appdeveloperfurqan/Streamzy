@@ -1,14 +1,39 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+// Mocked Supabase client to allow the app to run without valid credentials.
+// The user requested to skip Supabase integration for now.
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-  auth: {
-    storage: AsyncStorage,
-    autoRefreshToken: true,
-    persistSession: true,
-    detectSessionInUrl: false,
-  },
-});
+const mockSupabase = {
+    auth: {
+        getSession: async () => ({ data: { session: null }, error: null }),
+        onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => { } } } }),
+        signInWithPassword: async () => ({ data: { session: null }, error: { message: 'Supabase integration disabled' } }),
+        signUp: async () => ({ data: { session: null }, error: { message: 'Supabase integration disabled' } }),
+        signOut: async () => ({ error: null }),
+    },
+    from: () => ({
+        select: () => ({
+            eq: () => ({
+                single: async () => ({ data: null, error: null }),
+                maybeSingle: async () => ({ data: null, error: null }),
+                order: () => ({ data: [], error: null }),
+            }),
+            order: () => ({ data: [], error: null }),
+        }),
+        insert: async () => ({ error: { message: 'Supabase integration disabled' } }),
+        update: () => ({ eq: async () => ({ error: { message: 'Supabase integration disabled' } }) }),
+        delete: () => ({ eq: async () => ({ error: { message: 'Supabase integration disabled' } }) }),
+    }),
+    channel: () => ({
+        on: () => ({ subscribe: () => { } }),
+        subscribe: () => { },
+        unsubscribe: () => { },
+    }),
+    storage: {
+        from: () => ({
+            upload: async () => ({ error: { message: 'Supabase integration disabled' } }),
+            getPublicUrl: () => ({ data: { publicUrl: '' } }),
+        }),
+    },
+};
+
+export const supabase = mockSupabase;

@@ -1,19 +1,30 @@
-import { ActivityIndicator, View } from "react-native"
-import React, { memo } from "react"
-import globalStyles from "@/styles/globalStyles"
-import { colors } from "@/theme"
+import React, { memo } from "react";
+import { ActivityIndicator, View, StyleSheet } from "react-native";
+import { useUIStore } from "@store/UIStore";
+import { darkTheme, lightTheme } from "@theme/colors";
 
 interface CustomeLoaderProps {
-    size?: "small" | "large" | number
-    color?: string
+    size?: "small" | "large" | number;
+    color?: string;
 }
 
 const CustomeLoader: React.FC<CustomeLoaderProps> = ({ size = "large", color }) => {
-    return (
-        <View style={globalStyles.centerContent}>
-            <ActivityIndicator size={size} color={color ?? colors.primary} />
-        </View>
-    )
-}
+    const { theme } = useUIStore();
+    const currentTheme = theme === "dark" ? darkTheme : lightTheme;
 
-export default memo(CustomeLoader)
+    return (
+        <View style={styles.container}>
+            <ActivityIndicator size={size} color={color ?? currentTheme.accentPrimary} />
+        </View>
+    );
+};
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+    },
+});
+
+export default memo(CustomeLoader);

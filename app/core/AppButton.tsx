@@ -6,18 +6,18 @@ import {
     View,
     ViewStyle,
     TextStyle,
-    GestureResponderEvent,
+    StyleProp,
 } from 'react-native';
-import { colors, getFontSize, hp, wp } from '@/theme';
-import AppText from './AppText';
-// import { fonts } from '@/assets/fonts';
-import globalStyles from 'app/styles/globalStyles';
+import { hp, wp } from '@theme/spacing';
+import { useUIStore } from '@store/UIStore';
+import { darkTheme, lightTheme } from '@theme/colors';
+import AppText, { Variant } from './AppText';
 
 interface AppButtonProps {
     text?: string;
-    textStyle?: TextStyle | TextStyle[];
-    style?: ViewStyle | ViewStyle[];
-    onPress?: any;
+    textStyle?: StyleProp<TextStyle>;
+    style?: StyleProp<ViewStyle>;
+    onPress?: () => void;
     isLoading?: boolean;
     disabled?: boolean;
     bgColor?: string;
@@ -33,26 +33,29 @@ const AppButton: React.FC<AppButtonProps> = ({
     onPress,
     isLoading = false,
     disabled = false,
-    bgColor = colors.primary,
+    bgColor,
     startIcon,
     endIcon,
     secondary = false,
 }) => {
+    const { theme } = useUIStore();
+    const currentTheme = theme === 'dark' ? darkTheme : lightTheme;
+
     const isSecondary = secondary;
 
     const buttonContent = isLoading ? (
         <ActivityIndicator
             size="small"
-            color={isSecondary ? colors.primary : colors.white}
+            color={isSecondary ? currentTheme.accentPrimary : '#FFFFFF'}
         />
     ) : (
-        <View style={[globalStyles.flexRow, styles.iconRow]}>
+        <View style={styles.iconRow}>
             {startIcon}
             {text && (
                 <AppText
+                    variant={Variant.button}
                     style={[
-                        styles.buttonLabel,
-                        { color: isSecondary ? colors.primary : colors.white },
+                        { color: isSecondary ? currentTheme.accentPrimary : '#FFFFFF' },
                         textStyle,
                     ]}
                 >
@@ -66,17 +69,17 @@ const AppButton: React.FC<AppButtonProps> = ({
     return (
         <TouchableOpacity
             onPress={onPress}
+            activeOpacity={0.8}
             style={[
                 styles.container,
-                isSecondary
-                    ? {
-                        backgroundColor: colors.white,
-                        borderColor: colors.primary,
-                        borderWidth: 1,
-                    }
-                    : {
-                        backgroundColor: bgColor ?? colors.primary,
-                    },
+                {
+                    backgroundColor: isSecondary
+                        ? 'transparent'
+                        : (bgColor || currentTheme.accentPrimary),
+                    borderColor: currentTheme.accentPrimary,
+                    borderWidth: isSecondary ? 1 : 0,
+                    opacity: (disabled || isLoading) ? 0.6 : 1,
+                },
                 style,
             ]}
             disabled={disabled || isLoading}
@@ -91,16 +94,14 @@ export default memo(AppButton);
 const styles = StyleSheet.create({
     container: {
         height: hp(6),
-        borderRadius: hp(1),
-        ...globalStyles.center,
-        width: '92%',
-    },
-    buttonLabel: {
-        // fontFamily: fonts.semiBold,
-        fontSize: getFontSize(15),
+        borderRadius: 8,
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: '100%',
     },
     iconRow: {
-        gap: wp(1.5),
-        ...globalStyles.flexRow,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: wp(2),
     },
 });

@@ -4,8 +4,45 @@
     "strict": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["*"]
+      "@components/*": [
+        "app/components/*"
+      ],
+      "@screens/*": [
+        "app/screens/*"
+      ],
+      "@store/*": [
+        "app/store/*"
+      ],
+      "@theme/*": [
+        "app/theme/*"
+      ],
+      "@navigation/*": [
+        "app/navigation/*"
+      ],
+      "@utils/*": [
+        "app/utils/*"
+      ],
+      "@constants/*": [
+        "app/constants/*"
+      ],
+      "@hooks/*": [
+        "app/hooks/*"
+      ],
+      "@types/*": [
+        "app/types/*"
+      ],
+      "@core/*": [
+        "app/core/*"
+      ],
+      "@/*": [
+        "./*"
+      ]
     }
   },
-  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
+  ]
 }

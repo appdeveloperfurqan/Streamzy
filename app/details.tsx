@@ -2,8 +2,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { Stack, useLocalSearchParams } from 'expo-router';
 
-import { Container } from '@/app/components/Container';
-import { ScreenContent } from '@/app/components/ScreenContent';
+// import { Container } from '@/app/components/Container';
+// import { ScreenContent } from '@/app/components/ScreenContent';
 
 export default function Details() {
   const { name } = useLocalSearchParams();
@@ -11,9 +11,9 @@ export default function Details() {
   return (
     <View style={styles.container}>
       <Stack.Screen options={{ title: 'Details' }} />
-      <Container>
+      {/* <Container>
         <ScreenContent path="screens/details.tsx" title={`Showing details for user ${name}`} />
-      </Container>
+      </Container> */}
     </View>
   );
 }

@@ -11,11 +11,12 @@ import {
     GestureResponderEvent,
 } from 'react-native';
 import AppText, { Variant } from './AppText';
-import { colors, getFontSize, hp, wp } from '@/theme';
-import globalStyles from '@/styles/globalStyles';
-import VectorIcons, { iconLibName } from '@/theme/vectorIcon';
+import { hp, wp } from '@theme/spacing';
+import { useUIStore } from '@store/UIStore';
+import { darkTheme, lightTheme } from '@theme/colors';
+// import VectorIcons, { iconLibName } from '@/theme/vectorIcon';
 
-interface AppInputFieldProps extends TextInputProps {
+interface AppInputFieldProps extends Omit<TextInputProps, 'style'> {
     label?: string;
     placeholder?: string;
     value?: string;
@@ -23,10 +24,10 @@ interface AppInputFieldProps extends TextInputProps {
     secureTextEntry?: boolean;
     keyboardType?: TextInputProps['keyboardType'];
     error?: string;
-    style?: ViewStyle | ViewStyle[];
-    labelStyle?: TextStyle | TextStyle[];
-    inputStyle?: TextStyle | TextStyle[];
-    wrapperStyle?: ViewStyle | ViewStyle[];
+    containerStyle?: StyleProp<ViewStyle>;
+    labelStyle?: StyleProp<TextStyle>;
+    inputStyle?: StyleProp<TextStyle>;
+    wrapperStyle?: StyleProp<ViewStyle>;
     startIcon?: React.ReactNode;
     endIcon?: React.ReactNode;
     onEndIconPress?: (event: GestureResponderEvent) => void;
@@ -36,6 +37,9 @@ interface AppInputFieldProps extends TextInputProps {
     handlePressField?: () => void;
 }
 
+// For better typing
+import { StyleProp } from 'react-native';
+
 const AppInputField: React.FC<AppInputFieldProps> = ({
     label,
     placeholder,
@@ -44,7 +48,7 @@ const AppInputField: React.FC<AppInputFieldProps> = ({
     secureTextEntry = false,
     keyboardType = 'default',
     error,
-    style,
+    containerStyle,
     labelStyle,
     inputStyle,
     wrapperStyle,
@@ -57,6 +61,8 @@ const AppInputField: React.FC<AppInputFieldProps> = ({
     handlePressField,
     ...props
 }) => {
+    const { theme } = useUIStore();
+    const currentTheme = theme === 'dark' ? darkTheme : lightTheme;
     const inputRef = useRef<TextInput>(null);
     const [isFocused, setIsFocused] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
@@ -77,6 +83,7 @@ const AppInputField: React.FC<AppInputFieldProps> = ({
                     numberOfLines={1}
                     style={[
                         styles.input,
+                        { color: currentTheme.textPrimary },
                         inputStyle,
                         startIcon ? { paddingLeft: wp(1.5) } : undefined,
                         (endIcon || secureTextEntry) ? { paddingRight: 10 } : undefined,
@@ -91,7 +98,8 @@ const AppInputField: React.FC<AppInputFieldProps> = ({
             <TextInput
                 ref={inputRef}
                 style={[
-                    globalStyles.input,
+                    styles.textInput,
+                    { color: currentTheme.textPrimary },
                     inputStyle,
                     startIcon ? { paddingLeft: wp(1.5) } : undefined,
                     (endIcon || secureTextEntry) ? { paddingRight: 10 } : undefined,
@@ -101,7 +109,7 @@ const AppInputField: React.FC<AppInputFieldProps> = ({
                 onChangeText={onChangeText}
                 secureTextEntry={secureTextEntry && !showPassword}
                 keyboardType={keyboardType}
-                placeholderTextColor={colors.black_3}
+                placeholderTextColor={currentTheme.textSecondary}
                 multiline={multiline}
                 onFocus={() => setIsFocused(true)}
                 onBlur={() => setIsFocused(false)}
@@ -112,11 +120,12 @@ const AppInputField: React.FC<AppInputFieldProps> = ({
     };
 
     return (
-        <View style={[globalStyles.fieldsMarginBottom, style]}>
+        <View style={[styles.container, containerStyle]}>
             {label && (
                 <AppText
                     variant={Variant.bodyMedium}
-                    style={[globalStyles.label, labelStyle]}
+                    color={currentTheme.textPrimary}
+                    style={[styles.label, labelStyle]}
                 >
                     {label}
                 </AppText>
@@ -125,12 +134,11 @@ const AppInputField: React.FC<AppInputFieldProps> = ({
             <Pressable
                 onPress={handlePress}
                 style={[
-                    multiline
-                        ? { ...globalStyles.multilineWrapper }
-                        : { height: hp(6.2), ...globalStyles.inputWrapper },
+                    styles.inputWrapper,
+                    multiline && styles.multilineWrapper,
                     {
-                        borderColor: isFocused ? colors.primary : colors.borderGray2,
-                        borderWidth: 1,
+                        borderColor: error ? 'red' : (isFocused ? currentTheme.accentPrimary : currentTheme.border),
+                        backgroundColor: currentTheme.surface,
                     },
                     wrapperStyle,
                 ]}
@@ -138,33 +146,31 @@ const AppInputField: React.FC<AppInputFieldProps> = ({
                 {startIcon}
                 {renderInputContent()}
 
-                {/* Show password toggle icon if secureTextEntry is true */}
                 {secureTextEntry && (
                     <TouchableOpacity
                         onPress={() => setShowPassword(prev => !prev)}
-                        hitSlop={globalStyles.hitSlop}
+                        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                     >
-                        <VectorIcons
+                        {/* <VectorIcons
                             name={iconLibName.Feather}
                             iconName={showPassword ? 'eye-off' : 'eye'}
                             size={wp(5)}
-                            color={colors.black_3}
-                        />
+                            color={currentTheme.textSecondary}
+                        /> */}
                     </TouchableOpacity>
                 )}
 
-                {/* If there is a custom endIcon (e.g. clear button) */}
                 {!secureTextEntry && endIcon && (
                     <TouchableOpacity
                         onPress={onEndIconPress}
-                        hitSlop={globalStyles.hitSlop}
+                        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                     >
                         {endIcon}
                     </TouchableOpacity>
                 )}
             </Pressable>
 
-            {error && <AppText style={styles.errorText}>{error}</AppText>}
+            {error && <AppText variant={Variant.caption} style={styles.errorText} color="red">{error}</AppText>}
         </View>
     );
 };
@@ -172,13 +178,33 @@ const AppInputField: React.FC<AppInputFieldProps> = ({
 export default memo(AppInputField);
 
 const styles = StyleSheet.create({
-    errorText: {
-        color: colors.red,
-        fontSize: getFontSize(12),
-        marginTop: hp(0.6),
-        marginLeft: wp(0.5),
+    container: {
+        marginBottom: hp(2),
+    },
+    label: {
+        marginBottom: hp(1),
+    },
+    inputWrapper: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        height: hp(6.2),
+        borderWidth: 1,
+        borderRadius: 8,
+        paddingHorizontal: wp(3),
+    },
+    multilineWrapper: {
+        height: hp(12),
+        alignItems: 'flex-start',
+        paddingVertical: hp(1),
+    },
+    textInput: {
+        flex: 1,
+        fontSize: hp(1.8),
     },
     input: {
-        // For timeInput styling
+        flex: 1,
+    },
+    errorText: {
+        marginTop: hp(0.5),
     },
 });

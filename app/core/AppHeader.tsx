@@ -1,34 +1,61 @@
 import React, { ReactNode } from 'react';
-import { View, Image, StyleSheet, Pressable, ImageSourcePropType } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import AppText, { Variant } from './AppText';
-import { colors, getFontSize, hp } from '@/theme';
-import images from '@/assets/images';
-
+import { hp, wp } from '@theme/spacing';
+import { useUIStore } from '@store/UIStore';
+import { darkTheme, lightTheme } from '@theme/colors';
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 
 interface AppHeaderProps {
     title: string;
+    showBackButton?: boolean;
     leftIcon?: ReactNode;
+    rightIcon?: ReactNode;
+    onBackPress?: () => void;
 }
 
-const AppHeader: React.FC<AppHeaderProps> = ({ title, leftIcon }) => {
+const AppHeader: React.FC<AppHeaderProps> = ({
+    title,
+    showBackButton = false,
+    leftIcon,
+    rightIcon,
+    onBackPress
+}) => {
+    const { theme } = useUIStore();
+    const currentTheme = theme === 'dark' ? darkTheme : lightTheme;
+    const router = useRouter();
 
+    const handleBack = () => {
+        if (onBackPress) {
+            onBackPress();
+        } else {
+            router.back();
+        }
+    };
 
     return (
-        <View style={styles.container}>
-            <Pressable
-                onPress={() => { }}
-                style={styles.pressable}
+        <View style={[styles.container, { borderBottomColor: currentTheme.border }]}>
+            <View style={styles.leftContainer}>
+                {showBackButton ? (
+                    <TouchableOpacity onPress={handleBack} style={styles.backButton}>
+                        <Ionicons name="arrow-back" size={24} color={currentTheme.textPrimary} />
+                    </TouchableOpacity>
+                ) : leftIcon}
+            </View>
+
+            <AppText
+                variant={Variant.h1}
+                color={currentTheme.accentPrimary}
+                numberOfLines={1}
+                style={styles.title}
             >
-                {/* <Image source={images.AppLogo as ImageSourcePropType} style={styles.logo} /> */}
-                <AppText
-                    style={styles.title}
-                    variant={Variant.title}
-                    color={colors.primary}
-                >
-                    {title}
-                </AppText>
-            </Pressable>
-            {leftIcon}
+                {title}
+            </AppText>
+
+            <View style={styles.rightContainer}>
+                {rightIcon}
+            </View>
         </View>
     );
 };
@@ -37,25 +64,26 @@ export default AppHeader;
 
 const styles = StyleSheet.create({
     container: {
+        height: hp(7),
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        paddingHorizontal: hp(1.5),
+        paddingHorizontal: wp(4),
+        borderBottomWidth: 0.5,
     },
-    pressable: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
+    leftContainer: {
+        width: wp(10),
+        alignItems: 'flex-start',
     },
-    logo: {
-        width: hp(3.2),
-        height: hp(3.2),
-        resizeMode: 'contain',
-        alignSelf: 'center',
+    rightContainer: {
+        width: wp(10),
+        alignItems: 'flex-end',
+    },
+    backButton: {
+        padding: 4,
     },
     title: {
-        marginLeft: hp(0.8),
-        marginBottom: 0,
-        fontSize: getFontSize(26),
+        flex: 1,
+        textAlign: 'center',
     },
 });

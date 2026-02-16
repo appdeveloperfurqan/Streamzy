@@ -1,6 +1,9 @@
 // src/styles/globalStyles.js
 // import { hp } from 'app/theme';
-import { colors, getFontSize, hp, shadows, wp } from 'app/theme';
+import { palette } from '@theme/colors';
+import { colors } from '@theme/index';
+import { hp, wp } from '@theme/spacing';
+
 import { StyleSheet } from 'react-native';
 
 const globalStyles = StyleSheet.create({
@@ -8,7 +11,7 @@ const globalStyles = StyleSheet.create({
     flexGrow: 1,
     paddingHorizontal: wp(4),
     paddingBottom: hp(4),
-    backgroundColor: colors.grayBg,
+    backgroundColor: palette.accentPrimary
   },
   center: {
     justifyContent: 'center',
@@ -87,8 +90,8 @@ const globalStyles = StyleSheet.create({
     marginVertical: hp(4),
   },
   errorText: {
-    color: colors.red,
-    fontSize: getFontSize(12),
+    // color: colors.red,
+    // fontSize: getFontSize(12),
     marginBottom: hp(1),
     // fontFamily: fonts.regular,
   },
@@ -97,8 +100,8 @@ const globalStyles = StyleSheet.create({
     width: hp(2.3),
   },
   error: {
-    color: colors.red,
-    fontSize: getFontSize(12),
+    // color: colors.red,
+    // fontSize: getFontSize(12),
     marginTop: hp(0.6),
     marginLeft: wp(0.5),
   },
@@ -114,8 +117,8 @@ const globalStyles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: hp(1),
     paddingHorizontal: wp(3),
-    backgroundColor: colors.transparent,
-    borderColor: colors.borderGray,
+    // backgroundColor: colors.transparent,
+    // borderColor: colors.borderGray,
     borderWidth: 1,
     justifyContent: 'space-between',
     height: hp(6.2)
@@ -128,14 +131,14 @@ const globalStyles = StyleSheet.create({
     alignItems: 'flex-start',
     paddingVertical: hp(1),
     borderWidth: 1,
-    borderColor: colors.primary,
-    backgroundColor: colors.transparent
+    // borderColor: colors.primary,
+    // backgroundColor: colors.transparent
   },
   input: {
     flex: 1,
-    fontSize: getFontSize(14),
+    // fontSize: getFontSize(14),
     // fontFamily: fonts.regular,
-    color: colors.black
+    // color: colors.black
   },
   userImage: {
     height: wp(11),
@@ -150,7 +153,7 @@ const globalStyles = StyleSheet.create({
   },
   authContainer: {
     width: '100%',
-    backgroundColor: colors.black,
+    // backgroundColor: colors.black,
     borderTopLeftRadius: hp(4),
     borderTopRightRadius: hp(4),
     paddingHorizontal: wp(5),
@@ -160,13 +163,13 @@ const globalStyles = StyleSheet.create({
   progressBg: {
     marginTop: hp(0.5),
     height: hp(0.8),
-    backgroundColor: colors.grayD8,
+    // backgroundColor: colors.grayD8,
     borderRadius: wp(2),
     overflow: "hidden",
   },
   progressFill: {
     height: "100%",
-    backgroundColor: colors.primary,
+    // backgroundColor: colors.primary,
     borderRadius: wp(2),
   },
   avatarContainer: {
@@ -174,7 +177,7 @@ const globalStyles = StyleSheet.create({
     height: hp(10),
 
     borderRadius: hp(5),
-    backgroundColor: colors.borderGray,
+    // backgroundColor: colors.borderGray,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -182,20 +185,20 @@ const globalStyles = StyleSheet.create({
     position: "absolute",
     bottom: 0,
     right: 0,
-    backgroundColor: colors.primary,
+    // backgroundColor: colors.primary,
     padding: hp(0.7),
     borderRadius: hp(4),
   },
   divider: {
     height: 1,
-    backgroundColor: colors.borderGray2,
+    // backgroundColor: colors.borderGray2,
     marginTop: hp(1.5),
     marginBottom: hp(0.5),
   },
   cardContainer: {
     marginVertical: hp(1),
     borderWidth: 1,
-    borderColor: colors.borderGray,
+    // borderColor: colors.borderGray,
     borderRadius: wp(4),
     padding: wp(3),
     gap: hp(1),
@@ -211,7 +214,7 @@ const globalStyles = StyleSheet.create({
   addTask: {
     width: wp(48),
     alignSelf: "flex-start",
-    backgroundColor: colors.blue,
+    // backgroundColor: colors.blue,
     // marginTop: hp(1)
   },
   senderImage: {

@@ -1,8 +1,8 @@
 import React, { memo, useRef, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
-import { colors, getFontSize, hp, wp } from '@/theme';
-import { fonts } from '@/assets/fonts';
-import globalStyles from '@/styles/globalStyles';
+import { hp, wp } from '@theme/spacing';
+import { useUIStore } from '@store/UIStore';
+import { darkTheme, lightTheme } from '@theme/colors';
 import Pressable from './Pressable';
 import AppText, { Variant } from './AppText';
 
@@ -19,6 +19,8 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
     error,
     label = 'Phone Number',
 }) => {
+    const { theme } = useUIStore();
+    const currentTheme = theme === 'dark' ? darkTheme : lightTheme;
     const inputRef = useRef<TextInput>(null);
     const [isFocused, setIsFocused] = useState(false);
 
@@ -28,8 +30,8 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
     };
 
     return (
-        <View style={globalStyles.fieldsMarginBottom}>
-            <AppText variant={Variant.bodyMedium} style={globalStyles.label}>
+        <View style={styles.outerContainer}>
+            <AppText variant={Variant.bodyMedium} color={currentTheme.textPrimary} style={styles.label}>
                 {label}
             </AppText>
 
@@ -38,16 +40,12 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
                 style={[
                     styles.container,
                     {
-                        borderColor: isFocused ? colors.primary : colors.black01,
-                        borderWidth: 1,
-                        shadowColor: isFocused ? colors.primary : 'transparent',
-                        shadowOpacity: isFocused ? 0.4 : 0,
-                        shadowRadius: isFocused ? 5 : 0,
-                        shadowOffset: { width: 0, height: 0 },
+                        borderColor: error ? 'red' : (isFocused ? currentTheme.accentPrimary : currentTheme.border),
+                        backgroundColor: currentTheme.surface,
                     },
                 ]}
             >
-                <AppText variant={Variant.body}>+92</AppText>
+                <AppText variant={Variant.bodyMedium} color={currentTheme.textPrimary}>+92</AppText>
 
                 <TextInput
                     ref={inputRef}
@@ -55,15 +53,15 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
                     value={(phoneNumber || '').replace('+92', '')}
                     onChangeText={(text) => setPhoneNumber(`+92${text}`)}
                     placeholder="3XXXXXXXXX"
-                    placeholderTextColor={colors.black_3}
-                    style={styles.input}
+                    placeholderTextColor={currentTheme.textSecondary}
+                    style={[styles.input, { color: currentTheme.textPrimary }]}
                     onFocus={() => setIsFocused(true)}
                     onBlur={() => setTimeout(() => setIsFocused(false), 100)}
                     maxLength={10}
                 />
             </Pressable>
 
-            {error && <AppText style={styles.errorText}>{error}</AppText>}
+            {error && <AppText variant={Variant.caption} color="red" style={styles.errorText}>{error}</AppText>}
         </View>
     );
 };
@@ -71,24 +69,26 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
 export default memo(PhoneInput);
 
 const styles = StyleSheet.create({
+    outerContainer: {
+        marginBottom: hp(2),
+    },
+    label: {
+        marginBottom: hp(1),
+    },
     container: {
-        ...globalStyles.flexRow,
+        flexDirection: 'row',
         gap: wp(2),
-        backgroundColor: colors.transparent,
-        borderRadius: hp(1),
+        borderRadius: 8,
         height: hp(6.2),
         paddingHorizontal: wp(4),
         alignItems: 'center',
+        borderWidth: 1,
     },
     input: {
         flex: 1,
-        fontSize: getFontSize(14),
-        fontFamily: fonts.medium,
-        color: colors.black,
+        fontSize: hp(1.8),
     },
     errorText: {
-        color: colors.red,
-        fontSize: getFontSize(12),
-        marginTop: hp(0.6),
+        marginTop: hp(0.5),
     },
 });

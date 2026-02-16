@@ -1,14 +1,24 @@
-// import { colors } from "@/theme"
-// import React, { memo } from "react"
-// import { SvgProps } from "react-native-svg"
+import React, { memo } from "react";
+import { View } from "react-native";
 
-// interface SvgElementProps extends SvgProps {
-//   name: React.ComponentType<SvgProps>
-//   color?: string
-// }
+interface SvgElementProps {
+    name?: React.ComponentType<any>;
+    color?: string;
+}
 
-// const SvgElement: React.FC<SvgElementProps> = ({ name: Tag, color = colors.white, ...props }) => {
-//   return <Tag color={color} {...props} />
-// }
+/**
+ * Placeholder for SvgElement as react-native-svg is missing from dependencies.
+ * If react-native-svg is installed, this can be refactored to:
+ * import { SvgProps } from "react-native-svg"
+ * const SvgElement: React.FC<SvgElementProps> = ({ name: Tag, color, ...props }) => {
+ *   return Tag ? <Tag color={color} {...props} /> : null
+ * }
+ */
+const SvgElement: React.FC<SvgElementProps> = ({ name: Tag, color, ...props }) => {
+    if (Tag) {
+        return <Tag color={color} {...props} />;
+    }
+    return <View />;
+};
 
-// export default memo(SvgElement)
+export default memo(SvgElement);

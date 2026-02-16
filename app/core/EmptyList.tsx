@@ -1,18 +1,26 @@
 import React, { memo } from "react";
 import { StyleSheet, View, ViewStyle, StyleProp } from "react-native";
-import AppText from "./AppText";
-import { colors, hp, wp } from "@/theme";
+import AppText, { Variant } from "./AppText";
+import { hp, wp } from "@theme/spacing";
+import { useUIStore } from "@store/UIStore";
+import { darkTheme, lightTheme } from "@theme/colors";
 
 type EmptyListProps = {
     title: string;
-    lottie?: object; // could also use AnimationObject type from 'lottie-react-native' if available
     style?: StyleProp<ViewStyle>;
 };
 
-const EmptyList: React.FC<EmptyListProps> = ({ title, lottie, style }) => {
+const EmptyList: React.FC<EmptyListProps> = ({ title, style }) => {
+    const { theme } = useUIStore();
+    const currentTheme = theme === "dark" ? darkTheme : lightTheme;
+
     return (
         <View style={[styles.container, style]}>
-            <AppText color={colors.textGray} style={{ textAlign: "center" }}>
+            <AppText
+                variant={Variant.bodyMedium}
+                color={currentTheme.textSecondary}
+                style={styles.text}
+            >
                 {title}
             </AppText>
         </View>
@@ -25,13 +33,11 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         alignItems: "center",
+        justifyContent: "center",
         paddingTop: hp(2),
-        gap: hp(2),
         paddingHorizontal: wp(4),
     },
-    imageStyle: {
-        height: wp(55),
-        width: wp(55),
-        resizeMode: "contain",
+    text: {
+        textAlign: "center",
     },
 });

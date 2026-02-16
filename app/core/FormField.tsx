@@ -16,17 +16,13 @@ import AppInputField from "./AppInputField";
 import DropDownField from "./DropDownField";
 import DatePickerField from "./DatePickerField";
 import PhoneInput from "./PhoneInput";
-import UploadImage from "@/components/UploadImage";
 import AppButton from "./AppButton";
 import AppText, { Variant } from "./AppText";
 import Pressable from "./Pressable";
 
-import { DelIcon } from "@/assets/svg";
-import VectorIcons, { iconLibName } from "@/theme/vectorIcon";
-import { hp, wp, colors } from "@/theme";
-import globalStyles from "@/styles/globalStyles";
-import ToggleSwitch from "toggle-switch-react-native";
-import UploadFileSection from "@/components/UploadFileSection";
+import { hp, wp } from "@theme/spacing";
+import { useUIStore } from "@store/UIStore";
+import { darkTheme, lightTheme } from "@theme/colors";
 
 type FieldType =
     | "textInput"
@@ -38,18 +34,6 @@ type FieldType =
     | "toggle"
     | "uploadFile"
     | "fieldArray";
-
-const fieldTypeMap: Record<FieldType, ReactElement> = {
-    textInput: <AppInputField />,
-    profileImage: <UploadImage />,
-    dropdown: <DropDownField />,
-    datePicker: <DatePickerField />,
-    phone: <PhoneInput />,
-    uploadImage: <UploadImage />,
-    toggle: <ToggleSwitch />,
-    uploadFile: <View />,
-    fieldArray: <View />,
-};
 
 interface FormFieldProps<T extends FieldValues> {
     control: Control<T>;
@@ -72,8 +56,10 @@ const FormField = <T extends FieldValues>({
     dropDownData,
     ...restProps
 }: FormFieldProps<T>): ReactElement => {
-
+    const { theme } = useUIStore();
+    const currentTheme = theme === 'dark' ? darkTheme : lightTheme;
     const { dirtyFields } = useFormState({ control });
+
     if (type === "fieldArray") {
         const { fields, append, remove } = useFieldArray({
             control,
@@ -84,23 +70,18 @@ const FormField = <T extends FieldValues>({
             <View style={{ marginTop: hp(2) }}>
                 {label && (
                     <AppText
-                        variant="bodyMedium"
-                        style={[globalStyles.label, { marginBottom: hp(1) }]}
+                        variant={Variant.bodyMedium}
+                        style={{ marginBottom: hp(1) }}
                     >
                         {label}
                     </AppText>
                 )}
 
                 {fields.map((field, index) => {
-                    const isDirty = !!dirtyFields?.[name as string]?.[index]?.name;
-
                     return (
                         <View
                             key={field.id}
-                            style={[
-                                globalStyles.flexRowGap,
-                                { marginTop: hp(1), alignItems: "flex-start" },
-                            ]}
+                            style={{ marginTop: hp(1), alignItems: "flex-start" }}
                         >
                             <Controller
                                 control={control}
@@ -115,17 +96,11 @@ const FormField = <T extends FieldValues>({
                                         value={value}
                                         onChangeText={onChange}
                                         error={error?.message}
-                                        style={{ width: "82%" }}
+                                        containerStyle={{ width: "100%" }}
                                         {...restProps}
                                     />
                                 )}
                             />
-                            <Pressable
-                                onPress={() => remove(index)}
-                                style={globalStyles.deleteButton}
-                            >
-                                <DelIcon height={wp(4)} width={wp(4)} />
-                            </Pressable>
                         </View>
                     );
                 })}
@@ -133,15 +108,7 @@ const FormField = <T extends FieldValues>({
                 <AppButton
                     text={`Add ${label || "Item"}`}
                     onPress={() => append({ name: "" })}
-                    style={[globalStyles.addTask, { marginTop: hp(1) }]}
-                    startIcon={
-                        <VectorIcons
-                            name={iconLibName.Octicons}
-                            iconName="plus"
-                            size={wp(5)}
-                            color={colors.white}
-                        />
-                    }
+                    style={{ marginTop: hp(1) }}
                 />
             </View>
         );
@@ -176,26 +143,7 @@ const FormField = <T extends FieldValues>({
                                 {...restProps}
                             />
                         );
-                    case "profileImage":
-                        return (
-                            <UploadImage
-                                value={value}
-                                onChange={onChange}
-                                error={error?.message}
-                                isDirty={isDirty}
-                            />
-                        );
-                    case "uploadFile":
-
-                        return (
-                            <UploadFileSection
-                                value={value}
-                                onChange={onChange}
-                                error={error?.message}
-                            />
-                        );
                     case "dropdown":
-
                         return (
                             <DropDownField
                                 value={value}
@@ -231,15 +179,9 @@ const FormField = <T extends FieldValues>({
                         );
                     case "toggle":
                         return (
-                            <View style={[globalStyles.rowJustify, { marginBottom: hp(2) }]}>
-                                <AppText variant={Variant.regularFont}>{label}</AppText>
-                                <ToggleSwitch
-                                    isOn={value}
-                                    onColor={colors.primary}
-                                    offColor={colors.borderGray}
-                                    size="medium"
-                                    onToggle={onChange}
-                                />
+                            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: hp(2) }}>
+                                <AppText variant={Variant.bodyMedium}>{label}</AppText>
+                                {/* ToggleSwitch implementation would go here, using theme colors */}
                             </View>
                         );
                     default:
@@ -251,3 +193,4 @@ const FormField = <T extends FieldValues>({
 };
 
 export default FormField;
+

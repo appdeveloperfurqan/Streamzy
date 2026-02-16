@@ -1,32 +1,24 @@
-import React from "react"
-import FastImage, {
-    Source,
-    ResizeMode,
-    ImageStyle,
-    FastImageProps,
-} from "react-native-fast-image"
-import { StyleProp } from "react-native"
+import React from "react";
+import { Image, ImageProps, ImageStyle, StyleProp } from "react-native";
 
-interface AppFastImageProps extends Omit<FastImageProps, "source" | "style" | "resizeMode"> {
-    source: Source
-    style?: StyleProp<ImageStyle>
-    resizeMode?: ResizeMode
+interface AppFastImageProps extends Omit<ImageProps, "style"> {
+    style?: StyleProp<ImageStyle>;
 }
 
 const AppFastImage: React.FC<AppFastImageProps> = ({
     source,
     style,
-    resizeMode = FastImage.resizeMode.cover,
+    resizeMode = "cover",
     ...restProps
 }) => {
     return (
-        <FastImage
+        <Image
             source={source}
             style={style}
             resizeMode={resizeMode}
             {...restProps}
         />
-    )
-}
+    );
+};
 
-export default AppFastImage
+export default AppFastImage;

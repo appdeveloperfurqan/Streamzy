@@ -8,7 +8,8 @@ import {
     ViewStyle,
     StatusBarStyle,
 } from "react-native"
-import { colors } from "@/theme"
+import { darkTheme, lightTheme } from "@theme/colors"
+import { useUIStore } from "@store/UIStore"
 
 interface ScreenWrapperProps {
     children: ReactNode
@@ -20,21 +21,22 @@ interface ScreenWrapperProps {
 
 const ScreenWrapper: React.FC<ScreenWrapperProps> = ({
     children,
-    backgroundColor = colors.grayBg,
+    backgroundColor,
     style = {},
-    statusBarColor = "dark-content",
+    statusBarColor,
     withoutStatusBar = false,
 }) => {
+    const { theme } = useUIStore()
+    const currentTheme = theme === 'dark' ? darkTheme : lightTheme
+
     const Wrapper = withoutStatusBar ? View : SafeAreaView
+    const finalBackgroundColor = backgroundColor || currentTheme.background
+    const finalStatusBarColor = statusBarColor || (theme === 'dark' ? 'light-content' : 'dark-content')
 
     return (
-        <Wrapper style={[styles.wrapper, { backgroundColor: colors.grayBg }]}>
-            {withoutStatusBar ? (
-                <StatusBar />
-            ) : (
-                <StatusBar barStyle={statusBarColor} backgroundColor={colors.black} />
-            )}
-            <View style={[styles.container, { backgroundColor: colors.grayBg }, style]}>
+        <Wrapper style={[styles.wrapper, { backgroundColor: finalBackgroundColor }]}>
+            <StatusBar barStyle={finalStatusBarColor} backgroundColor={finalBackgroundColor} />
+            <View style={[styles.container, { backgroundColor: finalBackgroundColor }, style]}>
                 {children}
             </View>
         </Wrapper>
