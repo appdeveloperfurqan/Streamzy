@@ -19,8 +19,8 @@ export const useLoginForm = () => {
 
     const formik = useFormik<LoginFormValues>({
         initialValues: {
-            email: '',
-            password: '',
+            email: __DEV__ ? "user@exmp.com" : '',
+            password: __DEV__ ? "123456" : '',
         },
         validationSchema: loginSchema,
         onSubmit: async (values) => {

@@ -153,12 +153,12 @@ const DropDownField: React.FC<DropDownFieldProps> = ({
                         {truncate(renderSelectedText(), textLength)}
                     </AppText>
 
-                    <VectorIcons
+                    {/* <VectorIcons
                         iconName="chevron-down"
                         name={iconLibName.Ionicons}
                         size={wp(5)}
                         color={currentTheme.textSecondary}
-                    />
+                    /> */}
                 </View>
             </TouchableOpacity>
 
