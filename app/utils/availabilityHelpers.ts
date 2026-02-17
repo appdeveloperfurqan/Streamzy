@@ -60,15 +60,21 @@ export const isDateInRange = (
 /**
  * Formats a time block for display
  */
-export const formatTimeBlock = (block: TimeBlock): string => {
-    const formatTime = (date: Date) => {
-        return date.toLocaleTimeString('en-US', {
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: true,
-        });
-    };
+/**
+ * Formats a single time date object
+ */
+export const formatTime = (date: Date): string => {
+    return date.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+    });
+};
 
+/**
+ * Formats a time block for display
+ */
+export const formatTimeBlock = (block: TimeBlock): string => {
     return `${formatTime(block.startTime)} - ${formatTime(block.endTime)}`;
 };
 
